@@ -5,49 +5,101 @@
   <style>
     body {
       font-family: Arial;
-      text-align: center;
       background: #f2fff5;
-      padding: 40px;
+      text-align: center;
+      padding: 30px;
     }
-    .box {
+
+    .card {
       background: white;
       padding: 20px;
       border-radius: 12px;
-      width: 300px;
+      width: 320px;
       margin: auto;
-      box-shadow: 0px 0px 10px #ccc;
+      box-shadow: 0px 0px 12px rgba(0,0,0,0.1);
     }
-    button {
+
+    select, button {
+      width: 90%;
       padding: 10px;
-      margin-top: 10px;
-      cursor: pointer;
+      margin: 8px;
+    }
+
+    #result {
+      margin-top: 15px;
+      text-align: left;
+      font-size: 14px;
     }
   </style>
 </head>
 
 <body>
 
-  <h1>🌍 EcoVerse AI</h1>
-  <p>Carbon Footprint Awareness Platform</p>
+<h1>🌍 EcoVerse AI</h1>
+<p>Carbon Footprint Awareness Platform</p>
 
-  <div class="box">
-    <p>Click to calculate your impact</p>
+<div class="card">
 
-    <button onclick="calculate()">Calculate</button>
+  <label>Transport</label><br>
+  <select id="transport">
+    <option value="2">Car</option>
+    <option value="1">Public Transport</option>
+    <option value="0.5">Bike/Walk</option>
+  </select>
 
-    <p id="result"></p>
-  </div>
+  <label>Diet</label><br>
+  <select id="diet">
+    <option value="3">Non-Vegetarian</option>
+    <option value="2">Mixed</option>
+    <option value="1">Vegetarian</option>
+  </select>
 
-  <script>
-    function calculate() {
-      let score = 2.2;
+  <label>Electricity Usage</label><br>
+  <select id="energy">
+    <option value="3">High</option>
+    <option value="2">Medium</option>
+    <option value="1">Low</option>
+  </select>
 
-      document.getElementById("result").innerHTML =
-        "Your footprint: " + score + " tons CO₂/year<br><br>" +
-        "💡 Insight: Equal to ~1 flight between major cities<br>" +
-        "🚲 Action: Reduce car use 2 days/week to cut emissions";
-    }
-  </script>
+  <button onclick="calculate()">Analyze My Impact</button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+function calculate() {
+  let transport = parseFloat(document.getElementById("transport").value);
+  let diet = parseFloat(document.getElementById("diet").value);
+  let energy = parseFloat(document.getElementById("energy").value);
+
+  let score = transport + diet + energy;
+
+  let insight = "";
+  let action = "";
+
+  if (score <= 4) {
+    insight = "Low carbon lifestyle detected 🌱";
+    action = "Maintain habits and encourage others.";
+  } else if (score <= 6) {
+    insight = "Moderate carbon footprint detected ⚠️";
+    action = "Reduce transport emissions and energy usage.";
+  } else {
+    insight = "High carbon footprint detected 🚨";
+    action = "Switch to public transport and reduce meat consumption.";
+  }
+
+  let equivalent = score * 1.2;
+
+  document.getElementById("result").innerHTML =
+    "<b>Result:</b><br>" +
+    "Carbon Score: " + score.toFixed(1) + " / 9<br><br>" +
+    "<b>AI Insight:</b><br>" + insight + "<br><br>" +
+    "<b>Impact Equivalent:</b><br>" +
+    "≈ " + equivalent.toFixed(1) + " tons CO₂/year<br><br>" +
+    "<b>Recommended Action:</b><br>" + action;
+}
+</script>
 
 </body>
 </html>

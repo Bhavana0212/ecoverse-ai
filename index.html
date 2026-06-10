@@ -1,103 +1,162 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8">
   <title>EcoVerse AI</title>
+
   <style>
     body {
-      font-family: Arial;
-      background: #f2fff5;
-      text-align: center;
-      padding: 30px;
+      font-family: Arial, sans-serif;
+      background: #eefaf0;
+      margin: 0;
+      padding: 20px;
     }
 
-    .card {
+    header {
+      text-align: center;
+      padding: 10px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
       background: white;
       padding: 20px;
       border-radius: 12px;
-      width: 320px;
-      margin: auto;
-      box-shadow: 0px 0px 12px rgba(0,0,0,0.1);
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
     }
 
     select, button {
-      width: 90%;
+      width: 100%;
       padding: 10px;
-      margin: 8px;
+      margin-top: 5px;
     }
 
-    #result {
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      cursor: pointer;
       margin-top: 15px;
-      text-align: left;
-      font-size: 14px;
+    }
+
+    button:hover {
+      background: #1b5e20;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f1f8e9;
+      border-left: 5px solid #2e7d32;
+    }
+
+    .error {
+      color: red;
+      font-weight: bold;
     }
   </style>
 </head>
 
 <body>
 
-<h1>🌍 EcoVerse AI</h1>
-<p>Carbon Footprint Awareness Platform</p>
+<header>
+  <h1>🌍 EcoVerse AI</h1>
+  <p>Carbon Footprint Awareness & Behavior Engine</p>
+</header>
 
-<div class="card">
+<div class="container">
 
-  <label>Transport</label><br>
+  <label for="transport">Transport Mode</label>
   <select id="transport">
-    <option value="2">Car</option>
-    <option value="1">Public Transport</option>
-    <option value="0.5">Bike/Walk</option>
+    <option value="">Select</option>
+    <option value="3">Car (High Emission)</option>
+    <option value="2">Public Transport</option>
+    <option value="1">Walking/Bicycle</option>
   </select>
 
-  <label>Diet</label><br>
+  <label for="diet">Diet Type</label>
   <select id="diet">
+    <option value="">Select</option>
     <option value="3">Non-Vegetarian</option>
-    <option value="2">Mixed</option>
+    <option value="2">Mixed Diet</option>
     <option value="1">Vegetarian</option>
   </select>
 
-  <label>Electricity Usage</label><br>
+  <label for="energy">Energy Usage</label>
   <select id="energy">
-    <option value="3">High</option>
-    <option value="2">Medium</option>
-    <option value="1">Low</option>
+    <option value="">Select</option>
+    <option value="3">High Usage</option>
+    <option value="2">Medium Usage</option>
+    <option value="1">Low Usage</option>
   </select>
 
-  <button onclick="calculate()">Analyze My Impact</button>
+  <button onclick="analyze()">Generate AI Awareness Report</button>
 
-  <div id="result"></div>
+  <div id="output"></div>
 
 </div>
 
 <script>
-function calculate() {
-  let transport = parseFloat(document.getElementById("transport").value);
-  let diet = parseFloat(document.getElementById("diet").value);
-  let energy = parseFloat(document.getElementById("energy").value);
+function analyze() {
+  let t = document.getElementById("transport").value;
+  let d = document.getElementById("diet").value;
+  let e = document.getElementById("energy").value;
 
-  let score = transport + diet + energy;
+  let output = document.getElementById("output");
 
+  // ✅ TESTING FIX (input validation)
+  if (t === "" || d === "" || e === "") {
+    output.innerHTML = "<p class='error'>⚠ Please select all fields before analysis.</p>";
+    return;
+  }
+
+  t = parseInt(t);
+  d = parseInt(d);
+  e = parseInt(e);
+
+  // ✅ CORE LOGIC ENGINE
+  let score = t + d + e; // 3 to 9 scale
+
+  let category = "";
   let insight = "";
   let action = "";
 
+  // AI-like reasoning layer
   if (score <= 4) {
-    insight = "Low carbon lifestyle detected 🌱";
-    action = "Maintain habits and encourage others.";
-  } else if (score <= 6) {
-    insight = "Moderate carbon footprint detected ⚠️";
-    action = "Reduce transport emissions and energy usage.";
-  } else {
-    insight = "High carbon footprint detected 🚨";
-    action = "Switch to public transport and reduce meat consumption.";
+    category = "Low Impact 🌱";
+    insight = "Your lifestyle shows environmentally sustainable behavior.";
+    action = "Maintain habits and encourage low-carbon choices.";
+  } 
+  else if (score <= 6) {
+    category = "Moderate Impact ⚠️";
+    insight = "Your carbon footprint is average with room for improvement.";
+    action = "Reduce vehicle usage and optimize energy consumption.";
+  } 
+  else {
+    category = "High Impact 🚨";
+    insight = "Your lifestyle contributes significantly to carbon emissions.";
+    action = "Shift to public transport and reduce high-carbon food consumption.";
   }
 
-  let equivalent = score * 1.2;
+  // conversion simulation
+  let co2 = (score * 1.5).toFixed(2);
 
-  document.getElementById("result").innerHTML =
-    "<b>Result:</b><br>" +
-    "Carbon Score: " + score.toFixed(1) + " / 9<br><br>" +
-    "<b>AI Insight:</b><br>" + insight + "<br><br>" +
-    "<b>Impact Equivalent:</b><br>" +
-    "≈ " + equivalent.toFixed(1) + " tons CO₂/year<br><br>" +
-    "<b>Recommended Action:</b><br>" + action;
+  output.innerHTML =
+    "<div class='result'>" +
+      "<h3>AI Carbon Awareness Report</h3>" +
+      "<p><b>Score:</b> " + score + "/9</p>" +
+      "<p><b>Category:</b> " + category + "</p>" +
+      "<p><b>AI Insight:</b> " + insight + "</p>" +
+      "<p><b>Estimated CO₂:</b> " + co2 + " tons/year</p>" +
+      "<p><b>Recommended Action:</b> " + action + "</p>" +
+    "</div>";
 }
 </script>
 

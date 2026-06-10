@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>EcoVerse AI</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f2fff5;
+      padding: 40px;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      margin: auto;
+      box-shadow: 0px 0px 10px #ccc;
+    }
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌍 EcoVerse AI</h1>
+  <p>Carbon Footprint Awareness Platform</p>
+
+  <div class="box">
+    <p>Click to calculate your impact</p>
+
+    <button onclick="calculate()">Calculate</button>
+
+    <p id="result"></p>
+  </div>
+
+  <script>
+    function calculate() {
+      let score = 2.2;
+
+      document.getElementById("result").innerHTML =
+        "Your footprint: " + score + " tons CO₂/year<br><br>" +
+        "💡 Insight: Equal to ~1 flight between major cities<br>" +
+        "🚲 Action: Reduce car use 2 days/week to cut emissions";
+    }
+  </script>
+
+</body>
+</html>

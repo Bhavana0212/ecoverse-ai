@@ -77,7 +77,7 @@ Action Recommendation
 ## 📸 Project Preview
 
 ### 🌱 Main Interface
-![EcoVerse UI](https://via.placeholder.com/800x400.png?text=EcoVerse+AI+Dashboard)
+Screenshot 2026-06-10 at 1.03.00 PM.png
 
 ---
 

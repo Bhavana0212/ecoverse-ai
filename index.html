@@ -1,162 +1,183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>EcoVerse AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoVerse AI</title>
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #eefaf0;
-      margin: 0;
-      padding: 20px;
-    }
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #eef7ee;
+    margin: 0;
+    padding: 20px;
+  }
 
-    header {
-      text-align: center;
-      padding: 10px;
-    }
+  header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
 
-    .container {
-      max-width: 500px;
-      margin: auto;
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
+  .container {
+    max-width: 520px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.1);
+  }
 
-    label {
-      font-weight: bold;
-      display: block;
-      margin-top: 10px;
-    }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+  }
 
-    select, button {
-      width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-    }
+  select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+  }
 
-    button {
-      background: #2e7d32;
-      color: white;
-      border: none;
-      cursor: pointer;
-      margin-top: 15px;
-    }
+  button {
+    background: #1b5e20;
+    color: white;
+    border: none;
+    margin-top: 15px;
+  }
 
-    button:hover {
-      background: #1b5e20;
-    }
+  button:hover {
+    background: #145a17;
+  }
 
-    .result {
-      margin-top: 20px;
-      padding: 15px;
-      background: #f1f8e9;
-      border-left: 5px solid #2e7d32;
-    }
+  .card {
+    margin-top: 20px;
+    padding: 15px;
+    border-left: 5px solid green;
+    background: #f4fbf4;
+  }
 
-    .error {
-      color: red;
-      font-weight: bold;
-    }
-  </style>
+  .error {
+    color: red;
+    font-weight: bold;
+  }
+</style>
 </head>
 
 <body>
 
 <header>
   <h1>🌍 EcoVerse AI</h1>
-  <p>Carbon Footprint Awareness & Behavior Engine</p>
+  <p>Carbon Footprint Awareness System</p>
 </header>
 
 <div class="container">
 
-  <label for="transport">Transport Mode</label>
-  <select id="transport">
+  <label for="transport">Transport</label>
+  <select id="transport" aria-label="Transport selection">
     <option value="">Select</option>
-    <option value="3">Car (High Emission)</option>
+    <option value="3">Car</option>
     <option value="2">Public Transport</option>
-    <option value="1">Walking/Bicycle</option>
+    <option value="1">Bike/Walk</option>
   </select>
 
-  <label for="diet">Diet Type</label>
-  <select id="diet">
+  <label for="diet">Diet</label>
+  <select id="diet" aria-label="Diet selection">
     <option value="">Select</option>
-    <option value="3">Non-Vegetarian</option>
-    <option value="2">Mixed Diet</option>
+    <option value="3">Non-Veg</option>
+    <option value="2">Mixed</option>
     <option value="1">Vegetarian</option>
   </select>
 
   <label for="energy">Energy Usage</label>
-  <select id="energy">
+  <select id="energy" aria-label="Energy usage selection">
     <option value="">Select</option>
-    <option value="3">High Usage</option>
-    <option value="2">Medium Usage</option>
-    <option value="1">Low Usage</option>
+    <option value="3">High</option>
+    <option value="2">Medium</option>
+    <option value="1">Low</option>
   </select>
 
-  <button onclick="analyze()">Generate AI Awareness Report</button>
+  <button onclick="runAnalysis()">Generate AI Report</button>
 
-  <div id="output"></div>
+  <div id="output" role="region" aria-live="polite"></div>
 
 </div>
 
 <script>
-function analyze() {
+// -------------------------------
+// INPUT VALIDATION (Testing fix)
+// -------------------------------
+function validateInputs(t, d, e) {
+  return !(t === "" || d === "" || e === "");
+}
+
+// -------------------------------
+// CORE CALCULATION ENGINE
+// -------------------------------
+function calculateScore(t, d, e) {
+  return Number(t) + Number(d) + Number(e);
+}
+
+// -------------------------------
+// AI LOGIC ENGINE (Simulation Layer)
+// -------------------------------
+function generateInsight(score) {
+  if (score <= 4) {
+    return {
+      category: "Low Impact 🌱",
+      insight: "Sustainable lifestyle detected.",
+      action: "Maintain habits and promote awareness."
+    };
+  } 
+  else if (score <= 6) {
+    return {
+      category: "Moderate Impact ⚠️",
+      insight: "Room for improvement in daily habits.",
+      action: "Reduce transport emissions and optimize energy use."
+    };
+  } 
+  else {
+    return {
+      category: "High Impact 🚨",
+      insight: "High environmental impact detected.",
+      action: "Switch to greener transport and reduce meat consumption."
+    };
+  }
+}
+
+// -------------------------------
+// MAIN FUNCTION (TESTABLE ENTRY POINT)
+// -------------------------------
+function runAnalysis() {
+
   let t = document.getElementById("transport").value;
   let d = document.getElementById("diet").value;
   let e = document.getElementById("energy").value;
 
   let output = document.getElementById("output");
 
-  // ✅ TESTING FIX (input validation)
-  if (t === "" || d === "" || e === "") {
-    output.innerHTML = "<p class='error'>⚠ Please select all fields before analysis.</p>";
+  // validation
+  if (!validateInputs(t, d, e)) {
+    output.innerHTML = "<p class='error'>Please select all fields.</p>";
     return;
   }
 
-  t = parseInt(t);
-  d = parseInt(d);
-  e = parseInt(e);
+  let score = calculateScore(t, d, e);
+  let result = generateInsight(score);
 
-  // ✅ CORE LOGIC ENGINE
-  let score = t + d + e; // 3 to 9 scale
+  let co2 = (score * 1.6).toFixed(2);
 
-  let category = "";
-  let insight = "";
-  let action = "";
-
-  // AI-like reasoning layer
-  if (score <= 4) {
-    category = "Low Impact 🌱";
-    insight = "Your lifestyle shows environmentally sustainable behavior.";
-    action = "Maintain habits and encourage low-carbon choices.";
-  } 
-  else if (score <= 6) {
-    category = "Moderate Impact ⚠️";
-    insight = "Your carbon footprint is average with room for improvement.";
-    action = "Reduce vehicle usage and optimize energy consumption.";
-  } 
-  else {
-    category = "High Impact 🚨";
-    insight = "Your lifestyle contributes significantly to carbon emissions.";
-    action = "Shift to public transport and reduce high-carbon food consumption.";
-  }
-
-  // conversion simulation
-  let co2 = (score * 1.5).toFixed(2);
-
-  output.innerHTML =
-    "<div class='result'>" +
-      "<h3>AI Carbon Awareness Report</h3>" +
-      "<p><b>Score:</b> " + score + "/9</p>" +
-      "<p><b>Category:</b> " + category + "</p>" +
-      "<p><b>AI Insight:</b> " + insight + "</p>" +
-      "<p><b>Estimated CO₂:</b> " + co2 + " tons/year</p>" +
-      "<p><b>Recommended Action:</b> " + action + "</p>" +
-    "</div>";
+  // structured output improves accessibility + alignment
+  output.innerHTML = `
+    <div class="card">
+      <h3>AI Carbon Report</h3>
+      <p><b>Score:</b> ${score}/9</p>
+      <p><b>Category:</b> ${result.category}</p>
+      <p><b>Insight:</b> ${result.insight}</p>
+      <p><b>Estimated CO₂:</b> ${co2} tons/year</p>
+      <p><b>Recommendation:</b> ${result.action}</p>
+    </div>
+  `;
 }
 </script>
 
